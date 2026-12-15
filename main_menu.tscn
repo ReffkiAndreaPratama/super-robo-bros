@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1"]
+[ext_resource type="Theme" uid="uid://bc4kpaija14nv" path="res://gui/theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://iv1n4s17uj55" path="res://player/robot.webp" id="3"]
+[ext_resource type="Texture2D" uid="uid://g31nf3mg4rpj" path="res://enemy/enemy.webp" id="4"]
+
+[sub_resource type="AtlasTexture" id="robot_idle"]
+atlas = ExtResource("3")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="enemy_walk"]
+atlas = ExtResource("4")
+region = Rect2(640, 0, 128, 128)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.309804, 0.639216, 0.827451, 1)
+
+[node name="Ground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.290196, 0.470588, 0.219608, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 60.0
+offset_right = 360.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 52
+text = "SUPER ROBO BROS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 132.0
+offset_right = 300.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 20
+text = "Platformer ala Mario Bros"
+horizontal_alignment = 1
+
+[node name="Decor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Robot" type="TextureRect" parent="Decor"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -216.0
+offset_right = 186.0
+offset_bottom = -120.0
+grow_vertical = 0
+texture = SubResource("robot_idle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Enemy" type="TextureRect" parent="Decor"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -238.0
+offset_top = -230.0
+offset_right = -128.0
+offset_bottom = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+flip_h = true
+texture = SubResource("enemy_walk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Box"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "MAIN"
+
+[node name="QuitButton" type="Button" parent="Center/Box"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "KELUAR"
+
+[connection signal="pressed" from="Center/Box/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Center/Box/QuitButton" to="." method="_on_quit_button_pressed"]

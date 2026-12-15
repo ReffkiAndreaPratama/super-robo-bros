@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gui/hud.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cbxfkqpq2rynb" path="res://gui/coins_counter.tscn" id="2"]
+[ext_resource type="Theme" uid="uid://bc4kpaija14nv" path="res://gui/theme.tres" id="3"]
+[ext_resource type="Texture2D" path="res://gui/heart.svg" id="4"]
+[ext_resource type="Texture2D" path="res://gui/icon_pause.svg" id="5"]
+
+[node name="Hud" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3")
+
+[node name="CoinsCounter" parent="Root" instance=ExtResource("2")]
+layout_mode = 0
+offset_right = 105.0
+offset_bottom = 50.0
+
+[node name="Hearts" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 56.0
+offset_right = 150.0
+offset_bottom = 92.0
+theme_override_constants/separation = 2
+
+[node name="Heart1" type="TextureRect" parent="Root/Hearts"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="Root/Hearts"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="Root/Hearts"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -78.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 78.0
+grow_horizontal = 0
+icon = ExtResource("5")
+alignment = 1
+icon_alignment = 1
+expand_icon = true
+
+[node name="Hint" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 96.0
+offset_right = 320.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Injak musuh - Kumpulkan koin - Capai bendera di kanan"
+horizontal_alignment = 1
+
+[node name="WinPanel" type="Control" parent="Root"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/WinPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54902)
+
+[node name="Center" type="CenterContainer" parent="Root/WinPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Root/WinPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/WinPanel/Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "LEVEL CLEAR!"
+horizontal_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="Root/WinPanel/Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Koin terkumpul: 0"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Root/WinPanel/Center/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Main Lagi"
+
+[node name="MenuButton" type="Button" parent="Root/WinPanel/Center/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Menu Utama"
