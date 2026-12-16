@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Super Robo Bros"
+config/version="1.1"
 config/description="Platformer 2D ala Mario Bros untuk Android.
 Dibuat dari demo platformer resmi Godot (MIT), ditambah kontrol sentuh,
 sistem nyawa, stomp musuh, dan goal level."

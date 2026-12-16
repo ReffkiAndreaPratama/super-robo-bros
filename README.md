@@ -2,6 +2,8 @@
 
 Platformer 2D ala Mario Bros untuk Android, dibuat dengan **Godot 4.7**.
 
+Dibuat oleh **Reffki Andrea Pratama** ([@ReffkiAndreaPratama](https://github.com/ReffkiAndreaPratama)).
+
 Proyek ini **tidak dibuat dari nol**: basisnya adalah demo resmi
 [2D Platformer](https://github.com/godotengine/godot-demo-projects/tree/master/2d/platformer)
 dari Godot Engine (lisensi MIT), lalu dimodifikasi menjadi game Android yang bisa dimainkan.
@@ -61,7 +63,7 @@ godot --headless --path super-robo-bros --export-debug "Android" build\super-rob
 Hasil build ada di `build/super-robo-bros.apk`, tinggal dipasang ke HP
 (aktifkan "Install unknown apps") atau lewat `adb install`.
 
-> Nama paket saat ini `io.github.superrobobros.game` -- ganti di preset export
+> Nama paket saat ini `io.github.reffkiandreapratama.superrobobros` -- ganti di preset export
 > kalau mau upload ke Play Store.
 
 ## Struktur

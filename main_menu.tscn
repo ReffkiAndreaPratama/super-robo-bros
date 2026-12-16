@@ -111,6 +111,24 @@ texture = SubResource("enemy_walk")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Credit" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -38.0
+offset_right = 320.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "(c) 2026 Reffki Andrea Pratama"
+horizontal_alignment = 1
+
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
